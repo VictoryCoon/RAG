@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}제품 목록{% endblock %}
+{% block content %}
+<h1>제품 목록</h1>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>제품코드</th><th>제품명</th><th>카테고리</th><th>제조사</th><th>현재가</th></tr>
+    </thead>
+    <tbody>
+      {% for product, price in rows %}
+      <tr>
+        <td>{{ product.PRODUCT_CODE }}</td>
+        <td><a href="/products/{{ product.PRODUCT_CODE }}">{{ product.PRODUCT_NAME }}</a></td>
+        <td><span class="badge">{{ product.PRODUCT_CATEGORY }}</span></td>
+        <td>{{ product.manufacturer.MANUFACTURER_NAME if product.manufacturer else '-' }}</td>
+        <td>{% if price %}{{ "{:,}".format(price.PRICE) }} {{ price.CURRENCY }}{% else %}-{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

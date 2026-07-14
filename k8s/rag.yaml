@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-app
+
+  template:
+    metadata:
+      labels:
+        app: rag-app
+
+    spec:
+      containers:
+        - name: rag-app
+          image: rag-app:rhel8.10
+          imagePullPolicy: Never
+
+          envFrom:
+            - configMapRef:
+                name: rag-config
+
+          ports:
+            - containerPort: 20000
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: rag-app
+
+spec:
+  selector:
+    app: rag-app
+
+  ports:
+    - port: 20000
+      targetPort: 20000
+
+  type: LoadBalancer

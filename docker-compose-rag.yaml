@@ -1,0 +1,22 @@
+services: 
+  rag: 
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: rag-app:rhel8.10
+    container_name: rag-app
+    #platform: linux/amd64
+    env_file: 
+      - .env
+    ports:
+      - "20000:20000"
+    #volumes: 
+    #  - /Users/coon/app/python/RAGService:/app
+    command: ["python3.12","main.py"]
+    restart: unless-stopped
+    networks: 
+      - rag-net
+
+networks:
+  rag-net:
+    external: true

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ product.PRODUCT_NAME }}{% endblock %}
+{% block content %}
+<a class="back-link" href="/">← 목록으로</a>
+<h1>{{ product.PRODUCT_NAME }}</h1>
+
+<div class="card">
+  <ul class="meta-list">
+    <li><span class="label">제품코드</span> {{ product.PRODUCT_CODE }}</li>
+    <li><span class="label">카테고리</span> <span class="badge">{{ product.PRODUCT_CATEGORY }}</span></li>
+    <li><span class="label">제조사</span> {{ product.manufacturer.MANUFACTURER_NAME if product.manufacturer else '-' }}</li>
+  </ul>
+  {% if product.DESCRIPTION %}<p>{{ product.DESCRIPTION }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>현재가</h2>
+  {% if current_price %}
+    <span class="price-now">{{ "{:,}".format(current_price.PRICE) }} {{ current_price.CURRENCY }}</span>
+    <span class="price-time">({{ current_price.PRICE_AT.strftime("%Y-%m-%d %H:%M") }} 기준)</span>
+  {% else %}
+    <p>가격 정보 없음</p>
+  {% endif %}
+
+  <h3>시세 추이 (최근)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>시점</th><th>가격</th><th>통화</th></tr></thead>
+      <tbody>
+        {% for pr in price_history %}
+        <tr><td>{{ pr.PRICE_AT.strftime("%Y-%m-%d %H:%M") }}</td><td>{{ "{:,}".format(pr.PRICE) }}</td><td>{{ pr.CURRENCY }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>속성</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>속성명</th><th>값</th><th>단위</th></tr></thead>
+      <tbody>
+        {% for a in product.attributes %}
+        <tr><td>{{ a.ATTRIBUTE_NAME }}</td><td>{{ a.ATTRIBUTE_VALUE }}</td><td>{{ a.ATTRIBUTE_UNIT or '' }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>리소스</h2>
+  <ul>
+    {% for r in product.resources %}
+    <li><span class="badge">{{ r.RESOURCE_TYPE }}</span> <a href="{{ r.RESOURCE_URL }}">{{ r.RESOURCE_NAME }}</a>{% if r.DESCRIPTION %} — {{ r.DESCRIPTION }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
